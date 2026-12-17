@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090f19">
+<title>Capri Fight • สนามซ้อมแวนการ์ด</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="arena.css">
+<link rel="stylesheet" href="builder.css">
+<script defer src="data/cards.js"></script>
+<script defer src="engine.js"></script>
+<script defer src="builder.js"></script>
+<script defer src="app.js"></script>
+<script defer src="arena.js"></script>
+</head>
+<body>
+<header class="mast">
+ <button id="home" aria-label="กลับเลือกคู่ดวล"><img alt="" src="mark.svg"><span>CAPRI <em>FIGHT</em></span></button>
+ <nav aria-label="เมนูหลัก">
+  <button id="browse"><i data-icon="grid"></i>คลังการ์ด</button>
+  <button id="edit"><i data-icon="deck"></i>จัดเด็ค</button>
+  <button id="help" aria-label="วิธีเล่น"><i data-icon="help"></i><span>วิธีเล่น</span></button>
+  <button id="expand" aria-label="เต็มจอ" title="เต็มจอ"><i data-icon="expand"></i></button>
+ </nav>
+</header>
+<main id="lobby">
+ <div class="title-row">
+  <div><span class="eyebrow"><span class="light"></span> LOCAL PLAY</span>
+  <h1>เลือกคู่ดวล</h1></div>
+  <button id="randomize" class="quiet"><i data-icon="shuffle"></i>สุ่มคู่ดวล</button>
+ </div>
+ <div id="resume-box" hidden><span id="last-match"></span><button id="resume">เล่นต่อ <i data-icon="forward"></i></button></div>
+ <div class="matchup">
+  <article id="one" class="fighter" aria-label="ผู้เล่น 1"></article>
+  <div class="versus" aria-hidden="true"><b>VS</b></div>
+  <article id="two" class="fighter rose" aria-label="ผู้เล่น 2"></article>
+ </div>
+ <div class="setup">
+  <div class="first"><strong>เริ่มก่อน</strong><div id="turn-settings">
+   <button data-first="0" aria-pressed="true">P1</button>
+   <button data-first="random" aria-pressed="false">สุ่ม</button>
+   <button data-first="1" aria-pressed="false">P2</button>
+  </div></div>
+  <button id="go" class="cta"><i data-icon="swords"></i>เริ่มไฟท์<i data-icon="forward"></i></button>
+ </div>
+ <p class="hint">คุมทั้งสองฝั่งบนเครื่องเดียว · ระบบช่วยจั่วและเช็กทริกเกอร์ ผู้เล่นตัดสินผลการโจมตีและใช้สกิลเอง</p>
+ <footer><a href="https://nenerocker.github.io/vanguard-deck-archive/">เว็บรวมเด็ค ↗</a><span>ภาพและข้อมูลการ์ด © <a href="https://cf-vanguard.com/">Bushiroad</a> · ไอคอน <a href="https://cfv-maker.vercel.app/">CFV Maker</a></span></footer>
+</main>
+<main id="arena" hidden></main>
+<dialog id="browser"></dialog>
+<dialog id="builder"></dialog>
+<dialog id="detail"></dialog>
+<dialog id="sheet"></dialog>
+<dialog id="guide">
+ <div class="dialog-head"><h2>วิธีเล่น</h2><button class="cross" aria-label="ปิด" onclick="this.closest('dialog').close()">×</button></div>
+ <div class="instructions">
+ <p>เลือกเด็คให้ P1 และ P2 แล้วเลือกฝ่ายเริ่มก่อน ทั้งสองฝั่งเล่นบนเครื่องเดียวกัน เปิดดูมืออีกฝ่ายได้จากปุ่มมือในสนาม</p>
+ <ol>
+ <li><b>เปลี่ยนมือ</b> แตะใบที่จะเปลี่ยน แล้วยืนยันทีละฝั่ง ระบบจั่วและสแตนด์เมื่อเริ่มเทิร์น</li>
+ <li><b>ไรด์</b> กดไรด์เกรดถัดไป แล้วเลือกใบในมือเพื่อทิ้งเป็นคอสต์ หรือเลือกการ์ดในมือเพื่อไรด์เอง</li>
+ <li><b>เมน</b> แตะการ์ดในมือแล้วเลือกช่องคอล แตะยูนิตในสนามเพื่ออ่านสกิล เรสต์ หรือปรับพลัง</li>
+ <li><b>แบทเทิล</b> แตะยูนิตเพื่อโจมตี V เปิดมือคู่แข่งเพื่อการ์ด กดไดรฟ์ทีละใบตามจำนวนครั้ง แล้วเทียบพลังโจมตีกับพลังป้องกันรวมชิลด์เอง ถ้าฮิต กดดาเมจทีละใบตามคริติคอล จากนั้นเก็บการ์เดียน</li>
+ <li><b>จบเทิร์น</b> ส่งต่อให้คู่แข่ง เมื่อดาเมจครบ 6 หรือกองหมด ระบบจะแจ้งผล ใช้ปุ่มย้อนกลับเมื่อกดผิดได้</li>
+ </ol>
+ <p>โต๊ะซ้อมนี้ให้ย้ายการ์ดเองได้ ใช้เมนูโซนสำหรับสกิลเฉพาะ การโจมตีเรียร์การ์ด และผลเพิ่มเติมของโอเวอร์ทริกเกอร์ คำแปลบางใบใช้เครื่องช่วยแปล กดดูต้นฉบับเพื่อเทียบได้</p>
+ <p>เด็คที่จัดเองและไฟท์ล่าสุดบันทึกในเบราว์เซอร์นี้ หากเปิดในโหมดส่วนตัวหรือปิดการเก็บข้อมูล เบราว์เซอร์อาจไม่เก็บไว้</p></div>
+</dialog>
+<div id="notice" role="status" hidden></div>
+<noscript>โปรดเปิด JavaScript เพื่อเริ่มเกม</noscript>
+</body></html>
