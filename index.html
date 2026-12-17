@@ -10,10 +10,11 @@
 <link rel="stylesheet" href="arena.css">
 <link rel="stylesheet" href="builder.css">
 <script defer src="data/cards.js?v=review1"></script>
-<script defer src="engine.js?v=review1"></script>
+<script defer src="engine.js?v=rules1"></script>
 <script defer src="builder.js"></script>
 <script defer src="app.js?v=review1"></script>
-<script defer src="arena.js?v=review1"></script>
+<script defer src="standard.js"></script>
+<script defer src="arena.js?v=rules1"></script>
 </head>
 <body>
 <header class="mast">
@@ -43,9 +44,9 @@
    <button data-first="random" aria-pressed="false">สุ่ม</button>
    <button data-first="1" aria-pressed="false">P2</button>
   </div></div>
-  <button id="go" class="cta"><i data-icon="swords"></i>เริ่มไฟท์<i data-icon="forward"></i></button>
+  <select style="max-width:100%" id="mode" aria-label="รูปแบบการเล่น"><option value="rules">กติกาพื้นฐาน</option><option value="free">โต๊ะอิสระ</option></select><button id="go" class="cta"><i data-icon="swords"></i>เริ่มไฟท์<i data-icon="forward"></i></button>
  </div>
- <p class="hint">คุมทั้งสองฝั่งบนเครื่องเดียว · ระบบช่วยจั่วและเช็กทริกเกอร์ ผู้เล่นตัดสินผลการโจมตีและใช้สกิลเอง</p>
+ <p class="hint">คุมทั้งสองฝั่งบนเครื่องเดียว · โหมดกติกาพื้นฐานตัดสินผลการต่อสู้ให้ • เลือกโต๊ะอิสระหากต้องใช้สกิลเฉพาะที่ยังไม่รองรับ</p>
  <footer><a href="https://nenerocker.github.io/vanguard-deck-archive/">เว็บรวมเด็ค ↗</a><span>ภาพและข้อมูลการ์ด © <a href="https://cf-vanguard.com/">Bushiroad</a> · ไอคอน <a href="https://cfv-maker.vercel.app/">CFV Maker</a></span></footer>
 </main>
 <main id="arena" hidden></main>
@@ -56,15 +57,15 @@
 <dialog id="guide">
  <div class="dialog-head"><h2>วิธีเล่น</h2><button class="cross" aria-label="ปิด" onclick="this.closest('dialog').close()">×</button></div>
  <div class="instructions">
- <p>เลือกเด็คให้ P1 และ P2 แล้วเลือกฝ่ายเริ่มก่อน ทั้งสองฝั่งเล่นบนเครื่องเดียวกัน เปิดดูมืออีกฝ่ายได้จากปุ่มมือในสนาม</p>
+ <p>เลือกเด็คให้ P1 และ P2 แล้วเลือกฝ่ายเริ่มก่อน ทั้งสองฝั่งเล่นบนเครื่องเดียวกัน โหมดกติกาพื้นฐานคุมการเล่นปกติ ยังไม่ประมวลผลทุกสกิลและออร์เดอร์</p>
  <ol>
  <li><b>เปลี่ยนมือ</b> แตะใบที่จะเปลี่ยน แล้วยืนยันทีละฝั่ง ระบบจั่วและสแตนด์เมื่อเริ่มเทิร์น</li>
  <li><b>ไรด์</b> กดไรด์เกรดถัดไป แล้วเลือกใบในมือเพื่อทิ้งเป็นคอสต์ หรือเลือกการ์ดในมือเพื่อไรด์เอง</li>
- <li><b>เมน</b> แตะการ์ดในมือแล้วเลือกช่องคอล แตะยูนิตในสนามเพื่ออ่านสกิล เรสต์ หรือปรับพลัง</li>
+ <li><b>เมน</b> คอลจากมือได้ไม่เกินเกรดแวนการ์ด สลับหน้าและหลังได้ในแนวเดียวกัน หากเปิดเครสต์แล้ว จ่าย EN 7 เพื่อจั่วได้เทิร์นละครั้ง</li>
  <li><b>แบทเทิล</b> แตะยูนิตเพื่อโจมตี V เปิดมือคู่แข่งเพื่อการ์ด กดไดรฟ์ทีละใบตามจำนวนครั้ง แล้วเทียบพลังโจมตีกับพลังป้องกันรวมชิลด์เอง ถ้าฮิต กดดาเมจทีละใบตามคริติคอล จากนั้นเก็บการ์เดียน</li>
  <li><b>จบเทิร์น</b> ส่งต่อให้คู่แข่ง เมื่อดาเมจครบ 6 (หรือ 7 หากสกิลกรีดอนมีผล) หรือกองหมด ระบบจะแจ้งผล ใช้ปุ่มย้อนกลับเมื่อกดผิดได้</li>
- </ol>
- <p>โต๊ะซ้อมนี้ให้ย้ายการ์ดเองได้ ใช้เมนูโซนสำหรับสกิลเฉพาะ การโจมตีเรียร์การ์ด และผลเพิ่มเติมของโอเวอร์ทริกเกอร์ คำแปลบางใบใช้เครื่องช่วยแปล กดดูต้นฉบับเพื่อเทียบได้</p>
+ </ol><a href="https://en.cf-vanguard.com/howto/" target="_blank" rel="noopener">กติกาทางการ ↗</a>
+ <p>เฉพาะโหมดโต๊ะอิสระให้ย้ายการ์ดเองได้ ใช้เมนูโซนสำหรับสกิลเฉพาะ ออร์เดอร์ และผลเพิ่มเติมของโอเวอร์ทริกเกอร์ คำแปลบางใบใช้เครื่องช่วยแปล กดดูต้นฉบับเพื่อเทียบได้</p>
  <p>เด็คที่จัดเองและไฟท์ล่าสุดบันทึกในเบราว์เซอร์นี้ หากเปิดในโหมดส่วนตัวหรือปิดการเก็บข้อมูล เบราว์เซอร์อาจไม่เก็บไว้</p></div>
 </dialog>
 <div id="notice" role="status" hidden></div>

@@ -170,14 +170,14 @@
     }
     mulligan(indexes = []) {
       return this._action(s => {
-        const p = s.ps[s.mull];
+        const p = s.ps[s.standard ? s.first ^ s.mull : s.mull];
         const selected = new Set(indexes);
         for (const i of selected) at(p, 'hand', i);
         const back = p.hand.filter((_,i) => selected.has(i));
         p.hand = p.hand.filter((_,i) => !selected.has(i));
         for (let n = 0; n < back.length; n++) handDraw(p);
         p.deck.push(...back);
-        mix(p.deck);
+        if(back.length)mix(p.deck);
         log(s, 'P' + (s.mull+1) + ' เปลี่ยนมือ ' + back.length + ' ใบ');
         if (++s.mull === 2) beginTurn(s);
       }, true);
@@ -208,8 +208,10 @@
             requireValue(side === s.side && s.phase === 0 && p.rideTurn !== s.turn &&
               Number(d.grade) === Number(cards[vg.id].grade)+1 && d.power !== '-',
               'ไรด์จากไรด์เด็คได้ครั้งเดียวในช่วงไรด์ โดยเพิ่ม 1 เกรด');
+            if (!(s.standard && c.id==='DZ-SS22/295' && vg.id==='DZ-SS22/308' && p.soul.some(x=>x.id==='DZ-SS22/324'))) {
             requireValue(Number.isInteger(discard) && p.hand[discard], 'เลือกการ์ดจากมือเพื่อทิ้ง 1 ใบ');
             transfer(p,'hand',discard,'drop');
+            }
           }
           p.rideTurn = s.turn;
           transfer(p,'vg',0,'soul');
