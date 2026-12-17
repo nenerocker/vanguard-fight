@@ -69,7 +69,7 @@ window.View = (() => {
     info.append(make('div','metrics',['เกรด '+c.grade,'พลัง '+c.power,'ชิลด์ '+c.shield,trigger(id)].filter(Boolean).join('   ·   ')));
     for(const line of t.text)info.append(ability(line));
     if(!t.text.length)info.append(make('p','','ไม่มีข้อความความสามารถ'));
-    info.append(make('small','muted',t.automatic?'คำแปลอัตโนมัติ อาจคลาดเคลื่อน โปรดเทียบต้นฉบับ':'คำแปลเพื่อช่วยอ่าน'));
+    info.append(make('small','muted',t.reviewed?'เทียบสกิลกับต้นฉบับญี่ปุ่นแล้ว'+(t.automatic?' · ชื่อแปลอัตโนมัติ':' · คำแปลแฟนไซต์'):t.automatic?'คำแปลอัตโนมัติ อาจคลาดเคลื่อน โปรดเทียบต้นฉบับ':'คำแปลเพื่อช่วยอ่าน'));
     const jp=make('details'),link=make('a','','เปิดการ์ดต้นฉบับ ↗');
     jp.append(make('summary','','ต้นฉบับญี่ปุ่น'),make('b','',c.name),make('p','jp',c.text.replace(/<br\s*\/?\s*>/gi,'\n')));
     link.href=c.source;link.target='_blank';link.rel='noopener noreferrer';info.append(jp,link);content.append(pic,info);d.append(content);show(d);

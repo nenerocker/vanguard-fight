@@ -137,6 +137,10 @@
       result.history = [];
       return result;
     }
+    static damageLimit(p) {
+      const id=p.vg[0].id;
+      return id==='DZ-SS22/075'||(id==='DZ-SS22/076'&&p.soul.some(c=>c.id===id)) ? 7 : 6;
+    }
     static power(c) {
       return c ? (Number(cards[c.id].power) || 0) + c.buff : 0;
     }
@@ -149,11 +153,11 @@
       // Work on a copy, so a rejected cost or target never consumes a card.
       const s = copy(this.s);
       fn(s);
-      const lost = s.ps.findIndex(p => p.damage.length >= 6 || !p.deck.length);
+      const lost = s.ps.findIndex(p => p.damage.length >= Fight.damageLimit(p) || !p.deck.length);
       if (lost >= 0) {
         s.win = 1-lost;
         log(s, 'P' + (s.win+1) + ' ชนะ · P' + (lost+1) +
-          (!s.ps[lost].deck.length ? ' กองหมด' : ' ได้รับดาเมจครบ 6 ใบ'));
+          (!s.ps[lost].deck.length ? ' กองหมด' : ' ได้รับดาเมจครบ '+Fight.damageLimit(s.ps[lost])+' ใบ'));
       }
       this.history.push(this.s);
       if (this.history.length > 60) this.history.shift();

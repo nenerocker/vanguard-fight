@@ -174,8 +174,8 @@
    const s=game.s,p=s.ps[side],active=s.side===side;
    const panel=make('section','half'+(side?' rose':'')+(active?' own':' rival'));
    const stats=make('div','player-info'),identity=make('div','identity'),dots=btn('',()=>pile(side,'damage'),'dots');
-   dots.setAttribute('aria-label','ดาเมจ '+p.damage.length+' จาก 6');
-   for(let i=0;i<6;i++)dots.append(make('i',p.damage[i]?.rest?'down':p.damage[i]?'hit':''));
+   dots.setAttribute('aria-label','ดาเมจ '+p.damage.length+' จาก '+Fight.damageLimit(p));
+   for(let i=0;i<Fight.damageLimit(p);i++)dots.append(make('i',p.damage[i]?.rest?'down':p.damage[i]?'hit':''));
    identity.append(make('strong','player',sideName(side)),make('b','',p.name));
    const hand=btn('มือ '+p.hand.length,()=>pile(side,'hand')),deck=btn('กอง '+p.deck.length,()=>pile(side,'deck'));
    stats.append(identity,dots,energy(side),row(hand,deck));
