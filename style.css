@@ -119,3 +119,5 @@ img.missing{background:#202f43;padding:8%;border:1px solid #556977}
  .detail-grid{display:block;padding:16px}.detail-grid>img{max-width:190px;margin:0 auto 14px}.dialog-head{padding:12px}.dialog-head h2{font-size:1.05rem}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+
+img.xod-logo{display:inline-block;width:4.65em;height:auto;max-width:100%;vertical-align:-.32em;margin:0 .14em;border-radius:.14em;object-fit:contain}

@@ -54,11 +54,12 @@ window.View = (() => {
     a.src='https://cf-vanguard.com/wordpress/wp-content/images/cardlist/'+cards[id].picture;return a;
   }
   function ability(line){
+    line=line.replace(/X-overDress/gi,'[X-overDress]');
     const p=make('p');let i=0;
-    for(const m of line.matchAll(/\[(AUTO|ACT|CONT|VC|RC|GC|1PT|RIDE|DROP|DVS|CB|CC|SB|SC|EB|EC)(\d*)\]/g)){
+    for(const m of line.matchAll(/\[(X-overDress|AUTO|ACT|CONT|VC|RC|GC|1PT|RIDE|DROP|DVS|CB|CC|SB|SC|EB|EC)(\d*)\]/g)){
       p.append(line.slice(i,m.index));const k=m[1];i=m.index+m[0].length;
       if(k==='RIDE'||k==='DROP'){p.append(k==='RIDE'?'(ไรด์เด็ค)':'(ดรอป)');continue}
-      const sym=new Image();sym.alt=k;sym.src='data/icons/'+k+'.png';sym.className='symbol';p.append(sym);
+      const sym=new Image();sym.alt=k;if(k!=='X-overDress')sym.src='data/icons/'+k+'.png';sym.className='symbol';if(k==='X-overDress'){sym.src='data/icons/X-overDress.svg';sym.className='xod-logo';sym.title=k;}p.append(sym);
       if(m[2])p.append(make('b','cost',m[2]));
     }
     p.append(line.slice(i));return p;
